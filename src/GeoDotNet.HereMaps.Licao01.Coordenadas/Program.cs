@@ -38,7 +38,6 @@ if (CoordenadaWgs84.TentarConverterDms(leituraGpsDms, out var coordConvertida))
 // 3. Exemplo de prevenção de bug: extraindo de um array GeoJSON [Longitude, Latitude]
 double[] pontoGeoJson = [-46.633308, -23.55052]; // [Longitude, Latitude]
 var coordDoGeoJson = CoordenadaWgs84.DeGeoJson(pontoGeoJson);
-//Console.WriteLine($"URL pronta para HERE Reverse Geocoding:\nhttps://revgeocode.search.hereapi.com/v1/revgeocode?at={coordDoGeoJson.ParaHereApi()}&apiKey={hereApiKey}\n");
 Console.WriteLine($"URL pronta para HERE Reverse Geocoding:\n{revGeocodeUrl}?at={coordDoGeoJson.ParaHereApi()}&apiKey={hereApiKey}\n");
 
 // Métodos
