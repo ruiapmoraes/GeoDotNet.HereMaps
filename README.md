@@ -8,7 +8,7 @@ O objetivo desta trilha é evoluir desde os fundamentos matemáticos de coordena
 
 ## 📂 Estrutura da Solution
 
-O repositório está organizado em uma única Solution (`GeoDotNet.HereMaps.slnx`) com projetos independentes sob a pasta `src/` para cada lição e um arquivo `Directory.Build.props` na raiz para padronizar a versão do .NET (`net8.0`), *Nullable Reference Types* e pacotes compartilhados:
+O repositório está organizado em uma única Solution (`GeoDotNet.HereMaps.slnx`) com projetos independentes sob a pasta `src/` para cada lição e um arquivo `Directory.Build.props` na raiz para padronizar a versão do .NET (`net11.0`), *Nullable Reference Types* e pacotes compartilhados:
 
 ```text
 GeoDotNet.HereMaps/
