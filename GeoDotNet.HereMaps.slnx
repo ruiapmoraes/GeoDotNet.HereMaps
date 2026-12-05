@@ -5,6 +5,7 @@
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/GeoDotNet.HereMaps.Licao01.Coordenadas/GeoDotNet.HereMaps.Licao01.Coordenadas.csproj" />
+    <Project Path="src/GeoDotNet.HereMaps.Licao02.Geocoding/GeoDotNet.HereMaps.Licao02.Geocoding.csproj" Id="2d1d7565-b278-46b4-9f62-cf3df7b49e2c" />
   </Folder>
   <Folder Name="/tests/" />
 </Solution>
