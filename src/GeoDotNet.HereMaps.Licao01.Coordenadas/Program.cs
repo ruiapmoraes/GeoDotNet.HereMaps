@@ -1,5 +1,26 @@
-﻿using System.Globalization;
+﻿using Microsoft.Extensions.Configuration;
+using System.Globalization;
 using System.Text.RegularExpressions;
+
+var configuration = new ConfigurationBuilder()
+    .SetBasePath(Directory.GetCurrentDirectory())
+    .AddJsonFile("appsettings.json", optional: true, reloadOnChange: true)
+    .AddEnvironmentVariables()
+    .Build();
+
+string revGeocodeUrl = configuration["HereMaps:RevGeocodeBaseUrl"]
+    ?? "https://revgeocode.search.hereapi.com/v1/revgeocode";
+
+// 1ª opção: Variável de ambiente HERE_API_KEY
+// 2ª opção (fallback): Chave "HereMaps:ApiKey" no appsettings.json
+var hereApiKey = Environment.GetEnvironmentVariable("HERE_API_KEY");
+
+if (string.IsNullOrWhiteSpace(hereApiKey))
+    hereApiKey = configuration["HereMaps:ApiKey"];
+
+if (string.IsNullOrWhiteSpace(hereApiKey))
+    throw new InvalidOperationException(
+        "Chave de API não configurada. Defina a variável de ambiente 'HERE_API_KEY' ou preencha 'HereMaps:ApiKey' no appsettings.json.");
 
 Console.WriteLine("=== Validador e Formatador Geoespacial (EPSG: 4326 / HERE Maps) ===");
 
@@ -12,21 +33,12 @@ string leituraGpsDms = "23°33'01.87\"S 46°37'59.91\"W";
 Console.WriteLine($"Convertendo leitura DMS: {leituraGpsDms}");
 
 if (CoordenadaWgs84.TentarConverterDms(leituraGpsDms, out var coordConvertida))
-{
     ExibirFormatos(coordConvertida!, "Sensor GPS Convertido");
-}
-
-var hereApiKey = Environment.GetEnvironmentVariable("HERE_API_KEY");
-
-if (string.IsNullOrWhiteSpace(hereApiKey))
-{
-    throw new InvalidOperationException("HERE_API_KEY não configurada.");
-}
 
 // 3. Exemplo de prevenção de bug: extraindo de um array GeoJSON [Longitude, Latitude]
 double[] pontoGeoJson = [-46.633308, -23.55052]; // [Longitude, Latitude]
 var coordDoGeoJson = CoordenadaWgs84.DeGeoJson(pontoGeoJson);
-Console.WriteLine($"URL pronta para HERE Reverse Geocoding:\nhttps://revgeocode.search.hereapi.com/v1/revgeocode?at={coordDoGeoJson.ParaHereApi()}&apiKey={hereApiKey}\n");
+Console.WriteLine($"URL pronta para HERE Reverse Geocoding:\n{revGeocodeUrl}?at={coordDoGeoJson.ParaHereApi()}&apiKey={hereApiKey}\n");
 
 // Métodos
 

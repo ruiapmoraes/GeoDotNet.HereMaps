@@ -1,4 +1,8 @@
 <Solution>
+  <Folder Name="/Itens de Solução/">
+    <File Path="Directory.Build.props" />
+    <File Path="README.md" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/GeoDotNet.HereMaps.Licao01.Coordenadas/GeoDotNet.HereMaps.Licao01.Coordenadas.csproj" />
   </Folder>
