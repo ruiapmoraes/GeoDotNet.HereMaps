@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GeoDotNet.HereMaps.Licao01.Coordenadas/GeoDotNet.HereMaps.Licao01.Coordenadas.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+</Solution>
